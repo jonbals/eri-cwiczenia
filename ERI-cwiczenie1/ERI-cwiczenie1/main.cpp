@@ -1,13 +1,35 @@
 ﻿#include <iostream>
-#include "Vector2.h"
+#include <fstream>
+#include "Vector2i.h"
+#include "AStar.h"
 
 int main()
 {
-	Vector2 a(1, 4);
-	Vector2 b(3, 5);
+	Vector2i gridSize(20, 20);
+	AStar astar(gridSize);
+	astar.LoadGridFromFile("grid.txt");
+	astar.SetStart(0, 0);
+	astar.SetGoal(19, 19);
+	astar.AddViableMove(0, -1, 1);
+	astar.AddViableMove(0, 1, 1);
+	astar.AddViableMove(-1, 0, 1);
+	astar.AddViableMove(1, 0, 1);
 
-	Vector2 c = a + b;
+	std::vector<Vector2i> path = astar.CalculatePath();
 
-	std::cout << "x: " << c.x << ", y: " << c.y << std::endl;
+	for (int y = gridSize.y - 1; y >= 0; y--)
+	{
+		for (int x = 0; x < gridSize.x; x++)
+		{
+			std::cout << astar.GetCellAt(x, y).value << " ";
+		}
+		std::cout << "\n";
+	}
+
+	for (const Vector2i& pos : path)
+	{
+		std::cout << pos.ToString() << ", cell value: " << astar.GetCellAt(pos).value << "\n";
+	}
+
 	return 0;
 }
