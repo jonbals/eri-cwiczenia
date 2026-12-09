@@ -6,8 +6,8 @@
 class Vector2i
 {
 public:
-	int x;
-	int y;
+	int x = 0;
+	int y = 0;
 
 public:
 	Vector2i();
