@@ -34,21 +34,19 @@ bool Button::IsPressed()
 
 	if (isPressed)
 	{
-		if (allowHolding)
-		{
-			holdTime += GetFrameTime();
+		if (holdTime > 0.0f && !allowHolding) return false;
 
-			if (cooldownTimer <= 0.0f)
-			{
-				cooldownTimer = std::fmaxf(cooldown - (holdTime * 0.05), 0.01f);
-				return true;
-			}
-			return false;
-		}
-		else if (IsMouseButtonReleased(MOUSE_BUTTON_LEFT))
+		holdTime += GetFrameTime();
+
+		if (cooldownTimer <= 0.0f)
 		{
+			cooldownTimer = std::fmaxf(cooldown - (holdTime * 0.05), 0.01f);
 			return true;
 		}
+	}
+	else
+	{
+		holdTime = 0.0f;
 	}
 	return false;
 }
